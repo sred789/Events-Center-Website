@@ -5,6 +5,7 @@
 body {
   background-color: #a103db;
 }
+
 h1 {
   color: #25fee8;
   text-shadow: 2px 2px 6px #111;
@@ -12,9 +13,10 @@ h1 {
   font-size: 5rem;
 }
 
+/* navigation bar with links to every page */
 nav {
   display: flex;
-  justify-content: space-between; /* pushes h1 left, ul right */
+  justify-content: space-between;
   align-items: center;
   width: 100%;
   min-height: 60px;
@@ -32,14 +34,16 @@ nav ul li a {
   text-decoration: none;
   color: white;
   font-size: clamp(0.5rem, 3vw, 1.5rem);
-  display: inline-block; /* so transforms apply cleanly */
-  transition: transform 0.3s ease, color 0.3s ease; /* smooth hover */
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 nav ul li a:hover {
   color: #a103db;
   transform: scale(1.2) translateY(-2px);
 }
+
+/* hero contains the name of the website and the nav bar to space evenly on the same horizontal space */
 .hero {
   display: flex;
   align-items: flex-start;
@@ -48,7 +52,6 @@ nav ul li a:hover {
   min-height: 120px;
   width: 100%;
   background: linear-gradient(0deg, #000000, rgb(27, 27, 27));
-  /* background-color: black; */
   padding: 0 1rem;
 }
 
@@ -66,13 +69,10 @@ nav ul li a:hover {
   text-decoration: none;
   color: #a103db;
 }
-header {
-  background-color: blue;
-}
 
-/* CONTENT + IMAGE */
+/* content containts image banner and call to action button on home page */
 .content {
-  position: relative; /* overlay is positioned relative to this */
+  position: relative;
   display: block;
   background-color: black;
   color: white;
@@ -84,23 +84,23 @@ header {
   display: block;
 }
 
-/* Gradient overlay from nav to image */
+/* gradient overlay from nav to image */
 .content::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, black, transparent 40%);
-  z-index: 1; /* above image but below text */
+  z-index: 1;
 }
 
-/* OVERLAY TEXT & BUTTON */
+/* call to action text and button overlayed on image  */
 .overlay {
   position: absolute;
   inset: 0; /* full size of container */
   display: flex;
   flex-direction: column;
-  justify-content: center; /* center vertically */
-  align-items: center; /* center horizontally */
+  justify-content: center;
+  align-items: center;
   text-align: center;
   color: white;
   padding: 2%;
@@ -116,7 +116,7 @@ header {
 }
 
 .overlay button {
-  font-size: clamp(0.75rem, 1.5vw, 1.5rem);
+  font-size: clamp(1rem, 3vw, 1.5rem);
   padding: clamp(0.5rem, 1vw, 1rem) clamp(1rem, 2vw, 2rem);
   background-color: black;
   color: #a103db;
@@ -129,11 +129,13 @@ header {
 
 .overlay button a {
   text-decoration: none;
-  color: #a103db;
+  color: #1bc8bb;
 }
 .overlay button:hover {
   transform: scale(1.2) translateY(-2px);
 }
+
+/* about-us contains the information about the event center  */
 .about-us {
   width: 100%;
   display: flex;
@@ -154,6 +156,7 @@ header {
   max-width: 700px;
 }
 
+/* footer contains placeholders for links to social media */
 footer {
   display: flex;
   justify-content: center;
@@ -178,27 +181,30 @@ footer ul li a {
   text-decoration: none;
   color: white;
   font-size: clamp(0.5rem, 3vw, 1.5rem);
-  display: inline-block; /* so transforms apply cleanly */
-  transition: transform 0.3s ease, color 0.3s ease; /* smooth hover */
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 footer ul li a:hover {
   color: #a103db;
   transform: scale(1.2) translateY(-2px);
 }
+/* on the menu page .menu-items is a flex box with a table inside */
 .menu-items {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+
+/* when scaled wider the width stays consistent at 80% until a  maximum width of 800px is reached */
 .menu-items table {
-  max-width: 800px;
   border-collapse: collapse;
   font-size: 1rem;
-  background-color: #111; /* dark theme */
+  background-color: #111;
   color: white;
   width: 80%;
   table-layout: fixed;
+  max-width: 800px;
 }
 
 .menu-items th,
@@ -233,11 +239,15 @@ footer ul li a:hover {
 .menu-items img {
   max-width: 10vh;
 }
+
+/* when scaled down the table changes to fill the entire width of the screen */
 @media (max-width: 768px) {
   .menu-items table {
     width: 100%;
   }
 }
+
+/* .event is for the events page showcasing each artist playing a show in the upcoming weeks*/
 .event {
   width: 100%;
   display: flex;
@@ -257,15 +267,19 @@ footer ul li a:hover {
   text-align: center;
   max-width: 800px;
 }
+
+/* these are highlights for each artist and the date they play a show */
 .event-date {
-  color: #a103db;
-  text-shadow: 2px 2px 6px black;
+  color: #ff69b4;
+  text-shadow: 2px 2px 6px #111;
   font-size: 1.55rem;
 }
 .artist {
   color: #25fee8;
   text-shadow: 2px 2px 6px black;
 }
+
+/* This showcases the hours and location of the location page and formats an iframe google maps embed */
 .hours {
   display: flex;
   color: white;
@@ -277,6 +291,8 @@ footer ul li a:hover {
   list-style: none;
   padding: 10px;
 }
+
+/* the aspect ratio of the iframe is 16 by 9 for normal page width */
 .map-location {
   display: flex;
   justify-content: center;
@@ -290,12 +306,14 @@ footer ul li a:hover {
   width: 100%;
   height: 100%;
 }
+
+/* when scaled down to mobile screens, the aspect ratio scales to 4 by 3 to accomedate the smaller screen */
 @media (max-width: 768px) {
   .map-location {
     aspect-ratio: 4 / 3;
   }
 }
-/* FIELDSET CONTAINER */
+/* .contact info contains the formatting for the fieldset used in the contact us page.  */
 .contact-info {
   border: 2px solid #25fee8;
   border-radius: 10px;
@@ -309,7 +327,7 @@ footer ul li a:hover {
   gap: 1rem;
 }
 
-/* LEGEND */
+/* the legend formats the heading at the top of the form */
 .contact-info legend {
   padding: 0 0.75rem;
   font-size: 1.5rem;
@@ -318,7 +336,8 @@ footer ul li a:hover {
   text-shadow: 1px 1px 4px black, 0 0 6px #000;
 }
 
-/* FORM ELEMENTS INSIDE FIELDSET */
+/* the elements of the fieldset are formatted with a flexbox with a flex direction of column is used
+to vertically stack within the form.*/
 .contact-info form {
   display: flex;
   flex-direction: column;
@@ -343,19 +362,6 @@ footer ul li a:hover {
   box-sizing: border-box;
 }
 
-/* RADIO BUTTONS INLINE */
-.contact-info .radio-group {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.contact-info input[type="radio"] {
-  width: auto;
-  margin-right: 0.25rem;
-}
-
-/* SUBMIT BUTTON */
 .contact-info button {
   background-color: #25fee8;
   color: black;
